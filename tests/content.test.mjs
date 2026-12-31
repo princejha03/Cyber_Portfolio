@@ -59,6 +59,11 @@ test('images used by the pipeline and container are pinned by digest', () => {
   [...bases, ...scanners].forEach((name) => assert.match(name, /@sha256:[0-9a-f]{64}$/));
 });
 
+test('projects come before the game, on the page and in the menu', () => {
+  assert.ok(html.indexOf('id="projects"') < html.indexOf('id="trial"'));
+  assert.ok(html.indexOf('<a href="#projects">Projects') < html.indexOf('<a href="#trial">Game'));
+});
+
 test('no phone number appears in the page or its content', () => {
   assert.doesNotMatch(html + read('src/data/content.json'), /\+?\d{2}[\s-]?\d{10}|\b\d{10}\b/);
 });
