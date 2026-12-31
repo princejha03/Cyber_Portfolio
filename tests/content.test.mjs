@@ -46,7 +46,7 @@ test('unfinished notes never reach the page', () => {
   assert.equal(given('[NEEDS INPUT: repository URL]'), '');
   assert.equal(given(undefined), '');
   assert.equal(given('https://example.com'), 'https://example.com');
-  assert.doesNotMatch(html + read('public/.well-known/security.txt'), /NEEDS INPUT/);
+  assert.doesNotMatch(html + read('src/data/content.json') + read('public/.well-known/security.txt'), /NEEDS INPUT/);
   // Everything that prints an optional field must go through given().
   const main = read('src/main.js');
   ['project.findings', 'project.limitations', 'project.repo', 'item.need'].forEach((field) => assert.ok(main.includes(`given(${field})`), field));

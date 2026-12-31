@@ -3,10 +3,10 @@
     "name": "Prince Jha",
     "title": "Application Security Engineer",
     "email": "princejha1378@gmail.com",
-    "goal": "[NEEDS INPUT: e.g., get AppSec/DevSecOps interviews]",
-    "linkedin": "[NEEDS INPUT]",
-    "github": "[NEEDS INPUT]",
-    "portfolio": "[NEEDS INPUT]"
+    "goal": "",
+    "linkedin": "",
+    "github": "",
+    "portfolio": ""
   },
   "education": {
     "degree": "B.Tech CSE (AI & Data Science)",
@@ -26,22 +26,22 @@
   ],
   "experience": [
     {"role":"Application Security Engineer","org":"Checkmarx","period":"Apr 2026 — Present","points":["Assess web apps against OWASP Top 10 and document severity with remediation guidance.","Triage and validate SAST and SCA results, separating true vulnerabilities from false positives.","Work with developers on remediation and secure coding across the SDLC.","Apply Burp Suite, Nmap and Wireshark to verify exploitability and risk."]},
-    {"role":"Cybersecurity Intern (DFIR)","org":"IIMT, Greater Noida","period":"Mar 2025 — Sep 2025","points":["Analyzed live network traffic with Wireshark for incident response and forensics.","Built a Python chatbot delivering real-time CERT advisories."]}
+    {"role":"Cybersecurity Intern (DFIR)","org":"IIMT","period":"Mar 2025 — Sep 2025","points":["Analyzed live network traffic with Wireshark for incident response and forensics.","Built a Python chatbot delivering real-time CERT advisories."]}
   ],
   "projects": [
-    {"title":"Web Application Vulnerability Scanner","tag":"Security tool","tech":["Python","Nmap"],"problem":"Make repeated web application checks and reporting more consistent.","approach":"Port scanning, service enumeration, OWASP Top 10-based checks, and automated mitigation-focused reports.","decisions":"Keep validation and remediation context connected rather than presenting raw scanner output alone.","findings":"[NEEDS INPUT: What it detects, results, and authorized demo]","limitations":"[NEEDS INPUT: Limitations and honest comparison with ZAP/Nikto]","repo":"[NEEDS INPUT: repository URL]"},
-    {"title":"Reverse Bidding Agentic AI Platform","tag":"Agentic AI","tech":["Python","LangChain","CrewAI","FastAPI","Streamlit","Twilio"],"problem":"Support vendor sourcing and reverse-bidding workflows through coordinated agents.","approach":"Multi-agent procurement, quote evaluation, LLM negotiation and Reflexion-driven reasoning; FastAPI + Streamlit dashboard with WhatsApp integration.","decisions":"Separate orchestration, evaluation and communication concerns across an agent workflow.","findings":"[NEEDS INPUT: Repo, demo, or architecture diagram]","limitations":"[NEEDS INPUT: Optional threat model for prompt injection, tool abuse and data leakage]","repo":"[NEEDS INPUT: repository URL]"}
+    {"title":"Web Application Vulnerability Scanner","tag":"Security tool","tech":["Python","Nmap"],"problem":"Make repeated web application checks and reporting more consistent.","approach":"Port scanning, service enumeration, OWASP Top 10-based checks, and automated mitigation-focused reports.","decisions":"Keep validation and remediation context connected rather than presenting raw scanner output alone.","findings":"","limitations":"","repo":""},
+    {"title":"Reverse Bidding Agentic AI Platform","tag":"Agentic AI","tech":["Python","LangChain","CrewAI","FastAPI","Streamlit","Twilio"],"problem":"Support vendor sourcing and reverse-bidding workflows through coordinated agents.","approach":"Multi-agent procurement, quote evaluation, LLM negotiation and Reflexion-driven reasoning; FastAPI + Streamlit dashboard with WhatsApp integration.","decisions":"Separate orchestration, evaluation and communication concerns across an agent workflow.","findings":"","limitations":"","repo":""}
   ],
   "sideQuests": [
     {"title":"Drowsiness Detection & Alert","tech":["Python","OpenCV","dlib","Twilio"],"detail":"Real-time detection with SMS alerts and live location."},
     {"title":"CERT Advisory Chatbot","tech":["Python"],"detail":"Built during the DFIR internship to deliver real-time CERT advisories."}
   ],
   "achievements": [
-    {"kind":"Hackathons","title":"1st place · 4 wins","detail":"Amity University · GL Bajaj · NIET · Manav Rachna University","need":"[NEEDS INPUT: what was built at each]"},
+    {"kind":"Hackathons","title":"1st place · 4 wins","detail":"Amity University · GL Bajaj · NIET · Manav Rachna University","need":""},
     {"kind":"Olympiads","title":"1st and 3rd place","detail":"Mathematics and Science Olympiads"},
     {"kind":"Credentials","title":"3 certifications","detail":"Oracle OCI AI Foundations Associate · Postman API Fundamentals · HackerRank SQL"}
   ],
-  "devops": {"tools":"[NEEDS INPUT: tools used]","projects":"[NEEDS INPUT: projects]","level":"[NEEDS INPUT: level]"},
+  "devops": {"tools":"","projects":"","level":""},
   "triage": [
     {"label":"Scanner finding","body":"Start with a finding from a public vulnerable application such as OWASP Juice Shop. Treat scanner output as a lead, not proof."},
     {"label":"Reproduce","body":"Use an authorized local lab to reproduce the behavior and record the request, response and input path."},
