@@ -19,6 +19,8 @@ This is a static Vite portfolio. The contact path is `mailto:` plus a copy-email
 - Variables: `CLOUDFLARE_PAGES_PROJECT`, `CLOUDFLARE_ACCOUNT_ID`, `SITE_URL`
 - Secret: `CLOUDFLARE_API_TOKEN`, limited to Cloudflare Pages edits
 
+GitHub Pages is not a supported deploy target because it cannot apply the response headers this site requires. Avoid adding a second Pages workflow that publishes around the Cloudflare pipeline.
+
 `public/_headers` is the source of truth for headers. `npm test` fails if `deploy/nginx.conf` differs from it. To check any running copy:
 
 ```sh
