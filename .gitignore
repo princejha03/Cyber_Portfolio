@@ -9,8 +9,5 @@ Thumbs.db
 .env.*
 .claude/settings.local.json
 
-# Original uploads. The site uses the copies in assets/ and public/.
+# Original uploads, including a resume with a phone number. Never commit these.
 Asserts/
-
-# Contains a phone number. Remove this line once the PDF is safe to publish.
-public/assets/resume.pdf

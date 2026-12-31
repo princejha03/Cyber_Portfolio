@@ -24,4 +24,4 @@
 
 ## Existing assets
 - `assets/profile.jpg` — copied from `Asserts/image1.jpeg`
-- `public/assets/resume.pdf` (served at `/assets/resume.pdf`) — copied from `Asserts/Prince jha (resume).pdf`
+- `public/assets/resume.pdf` (served at `/assets/resume.pdf`) — copy of the resume with the phone number removed
