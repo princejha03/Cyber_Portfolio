@@ -36,5 +36,5 @@ npm run preview
 ## Known validation notes
 
 - The production build and lint suite pass.
-- `npm audit --audit-level=high` passes; the lockfile currently reports three moderate transitive findings in the HTMLHint toolchain, below the CI failure threshold.
+- `npm audit --audit-level=moderate` passes with no reported dependency vulnerabilities. HTML Validate is used instead of HTMLHint because HTMLHint's transitive glob dependency was not compatible with a patched glob release.
 - Lighthouse scores and deployed-header checks were not claimed because this environment did not provide a production URL or a completed Lighthouse measurement.

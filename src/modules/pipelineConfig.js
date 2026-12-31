@@ -1,6 +1,6 @@
 /** Each stage points at a named step or job in .github/workflows/ci.yml. */
 export const stages = [
-  { name: 'Lint', tool: 'ESLint, Stylelint', step: 'Lint', about: 'Catches mistakes in the JavaScript, CSS and HTML before anything else runs.' },
+  { name: 'Lint', tool: 'ESLint, Stylelint, HTML Validate', step: 'Lint', about: 'Catches mistakes in the JavaScript, CSS and HTML before anything else runs.' },
   { name: 'Test', tool: 'Node test runner', step: 'Test', about: 'Checks the chat answers, the page links, this pipeline and that both server configs send the same headers.' },
   { name: 'Dependency audit', tool: 'npm audit', step: 'Dependency audit', about: 'Stops the build when a dependency has a known high or critical vulnerability.' },
   { name: 'Secret scan', tool: 'Gitleaks', step: 'Secret scan', about: 'Searches the full commit history for passwords, tokens and keys.' },

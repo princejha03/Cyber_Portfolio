@@ -28,13 +28,14 @@ const intro = document.querySelector('#cinematic-intro');
 const introSkip = document.querySelector('#intro-skip');
 let introTimer;
 
-const closeIntro = () => {
+const closeIntro = (restoreFocus = true) => {
   if (!intro) return;
   clearTimeout(introTimer);
   intro.classList.add('complete');
   document.body.style.overflow = '';
   intro.setAttribute('aria-hidden', 'true');
   try { sessionStorage.setItem('portfolio-intro-seen', '1'); } catch { /* Storage is optional. */ }
+  if (restoreFocus) document.querySelector('.hero-actions a')?.focus({ preventScroll: true });
   window.setTimeout(() => intro.remove(), 720);
 };
 
@@ -43,13 +44,17 @@ let seenIntro = false;
 try { seenIntro = sessionStorage.getItem('portfolio-intro-seen') === '1'; } catch { /* Storage is optional. */ }
 
 if (intro && seenIntro) {
-  closeIntro();
+  closeIntro(false);
 } else if (intro) {
   document.body.style.overflow = 'hidden';
   introSkip.focus();
   introSkip.addEventListener('click', closeIntro);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeIntro();
+    if (event.key === 'Tab' && !intro.classList.contains('complete')) {
+      event.preventDefault();
+      introSkip.focus();
+    }
   });
   introTimer = window.setTimeout(() => {
     closeIntro();
