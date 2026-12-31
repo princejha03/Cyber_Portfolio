@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { createAnswers } from '../src/modules/chatAnswers.js';
+import { snippet, stages } from '../src/modules/pipelineConfig.js';
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const content = JSON.parse(read('src/data/content.json'));
+const html = read('index.html');
+const workflow = read('.github/workflows/ci.yml');
+const answer = createAnswers(content);
+
+test('every pipeline stage on the page exists in the workflow', () => {
+  assert.equal(stages.length, 9);
+  stages.forEach((stage) => assert.ok(snippet(workflow, stage).split('\n').length > 1, stage.name));
+});
+
+test('every action is pinned to a full commit', () => {
+  const uses = [...workflow.matchAll(/uses: (\S+)/g)].map(([, name]) => name);
+  assert.ok(uses.length > 0);
+  uses.forEach((name) => assert.match(name, /@[0-9a-f]{40}$/));
+});
+
+test('links into the page point at real sections', () => {
+  const answers = ['story', 'game', 'skills', 'projects', 'experience', 'devops', 'headers', 'education', 'awards', 'triage'].flatMap((question) => answer(question).links ?? []);
+  const hrefs = [...content.tale, ...answers].map(({ href }) => href).filter((href) => href.startsWith('#'));
+  hrefs.forEach((href) => assert.ok(html.includes(`id="${href.slice(1)}"`), href));
+});
+
+test('chat states skill levels as listed and does not invent skills', () => {
+  assert.match(answer('Do you know Metasploit?').text, /level: basic/);
+  assert.match(answer('Bash').text, /level: basic/);
+  assert.match(answer('Do you know Kubernetes?').text, /doesn't list/);
+  assert.match(answer('devops experience').text, /doesn't list DevOps/);
+});
+
+test('chat keeps the phone number private and never shows placeholders', () => {
+  assert.match(answer('What is the phone number?').text, /don't share a phone number/);
+  ['who is Prince', 'projects', 'scanner', 'bidding', 'contact', 'achievements', 'what is the weather'].forEach((question) => {
+    assert.doesNotMatch(answer(question).text, /NEEDS INPUT/);
+  });
+});
+
+test('no phone number appears in the page or its content', () => {
+  assert.doesNotMatch(html + read('src/data/content.json'), /\+?\d{2}[\s-]?\d{10}|\b\d{10}\b/);
+});
+
+test('game rounds highlight a line that exists', () => {
+  content.trial.forEach((round) => assert.ok(round.code[round.line - 1]?.trim(), round.where));
+});

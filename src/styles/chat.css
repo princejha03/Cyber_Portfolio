@@ -1,0 +1,128 @@
+.guide { position: fixed; z-index: 140; right: 1rem; bottom: .6rem; }
+.guide-figure { position: relative; display: block; width: 104px; height: 126px; border: 0; background: none; padding: 0; cursor: pointer; }
+.squire { width: 100%; height: 100%; overflow: visible; }
+.squire * { transform-box: view-box; }
+
+/* Idle */
+.squire-shadow { transform-origin: 60px 143px; animation: squire-shadow 2.8s ease-in-out infinite; }
+.squire-all { transform-origin: 60px 140px; animation: squire-breathe 2.8s ease-in-out infinite; }
+.squire-cape { transform-origin: 60px 78px; animation: squire-cape 3.6s ease-in-out infinite; }
+.squire-head { transform-origin: 60px 78px; transition: transform 500ms var(--ease); }
+.squire-tuft { transform-origin: 60px 28px; animation: squire-tuft 2.8s ease-in-out infinite; }
+.squire-eyes { transform-origin: 60px 58px; animation: squire-blink 4.6s linear infinite; }
+.squire-pupils { transition: transform 160ms ease-out; }
+.squire-book { transform-origin: 24px 98px; animation: squire-book 3.2s ease-in-out infinite; }
+.squire-arm { transform-origin: 77px 89px; transition: transform 450ms var(--ease); }
+.squire-sword { transform-origin: 60px 85px; transition: transform 600ms var(--ease); }
+.squire-mouth-open { opacity: 0; transform-origin: 60px 67px; }
+
+@keyframes squire-breathe { 50% { transform: translateY(-3px) scaleY(1.015); } }
+@keyframes squire-shadow { 50% { transform: scaleX(.88); opacity: .3; } }
+@keyframes squire-cape { 50% { transform: skewX(4deg) scaleX(1.05); } }
+@keyframes squire-tuft { 50% { transform: rotate(7deg); } }
+@keyframes squire-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
+@keyframes squire-book { 50% { transform: translateY(-7px) rotate(-6deg); } }
+
+/* Awakened: shadow wings and a burning blade. Crowned: all seven clovers found. */
+.squire-wings { transform-origin: 60px 80px; transform: scale(0); opacity: 0; fill: #0a0709; stroke: var(--ember); stroke-width: 2; transition: transform 800ms var(--ease), opacity 400ms ease; }
+.squire-blade, .squire-pupils circle:nth-child(-n+2) { transition: fill 600ms ease; }
+.awakened .squire-wings { transform: none; opacity: 1; animation: squire-wings 1.5s ease-in-out 800ms infinite; }
+.awakened .squire-blade { fill: #1a0d10; }
+.awakened .squire-sword { filter: drop-shadow(0 0 5px var(--ember)); }
+.awakened .squire-pupils circle:nth-child(-n+2) { fill: #c3142c; }
+.squire-crown { transform-origin: 60px 25px; transform: translateY(-40px) scale(.3); opacity: 0; transition: transform 1s var(--ease) 600ms, opacity 500ms ease 600ms; }
+body:has(.wish-lock.unlocked) .squire-crown { transform: none; opacity: 1; }
+@keyframes squire-wings { 50% { transform: scaleX(.8) translateY(3px); } }
+
+/* Hover, invite, open: waves */
+.guide-figure:hover .squire-arm, .beckoning .squire-arm { animation: squire-wave 900ms ease-in-out infinite; }
+.guide-figure:hover .squire-sword { transform: rotate(-7deg); }
+@keyframes squire-wave { 0%, 100% { transform: rotate(-112deg); } 50% { transform: rotate(-148deg); } }
+
+/* Reactions to the game */
+.cheering .squire { animation: squire-jump 420ms ease-out 3; }
+.cheering .squire-arm { animation: squire-wave 420ms ease-in-out 3; }
+.doubting .squire-head { animation: squire-shake 420ms ease-in-out 3; }
+@keyframes squire-jump { 45% { transform: translateY(-20px); } }
+@keyframes squire-shake { 25% { transform: rotate(-7deg) translateX(-2px); } 75% { transform: rotate(7deg) translateX(2px); } }
+
+/* Thinking: head tilts, grimoire spins */
+.thinking .squire-head { transform: rotate(-7deg); }
+.thinking .squire-book { animation: squire-search 650ms linear infinite; }
+@keyframes squire-search { 0%, 100% { transform: translateY(-7px) scaleX(1); } 50% { transform: translateY(-7px) scaleX(-1); } }
+
+/* Talking */
+.talking .squire-mouth { opacity: 0; }
+.talking .squire-mouth-open { opacity: 1; animation: squire-talk 260ms ease-in-out infinite; }
+.talking .squire-head { animation: squire-nod 700ms ease-in-out infinite; }
+@keyframes squire-talk { 50% { transform: scaleY(.3); } }
+@keyframes squire-nod { 50% { transform: rotate(3deg) translateY(1px); } }
+
+.guide-bubble {
+  position: absolute;
+  right: 92px;
+  bottom: 76px;
+  width: max-content;
+  border-radius: 6px 6px 0;
+  background: var(--page);
+  padding: .5rem .9rem;
+  color: var(--page-ink);
+  font-weight: 700;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(.7);
+  transform-origin: bottom right;
+  transition: opacity 350ms ease, transform 450ms var(--ease), visibility 450ms;
+}
+.beckoning .guide-bubble { visibility: visible; opacity: 1; transform: none; }
+
+/* Panel */
+.chat-panel {
+  position: absolute;
+  right: 0;
+  bottom: 134px;
+  width: 380px;
+  height: min(520px, calc(100svh - 230px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #8f7748;
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .7);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(24px) scale(.92);
+  transform-origin: bottom right;
+  transition: opacity 300ms ease, transform 450ms var(--ease), visibility 450ms;
+}
+/* Visible at once when opening, otherwise the input cannot take focus. */
+.open .chat-panel { visibility: visible; opacity: 1; transform: none; transition: opacity 300ms ease, transform 450ms var(--ease), visibility 0s; }
+.chat-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding: .8rem 1rem; }
+.chat-head h2 { font-size: 1.6rem; }
+.chat-head p { margin: .1rem 0 0; color: var(--muted); font-size: 1rem; line-height: 1.3; }
+.chat-head button { width: 40px; height: 40px; flex: none; border: 1px solid var(--line); border-radius: 4px; background: none; font-size: 1.4rem; line-height: 1; cursor: pointer; transition: border-color 250ms ease, color 250ms ease; }
+.chat-head button:hover { border-color: var(--gold); color: var(--gold); }
+.chat-log { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #8f7748 transparent; display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; padding: 1rem; }
+.chat-message { max-width: 90%; border-radius: 2px 10px 10px; background: var(--page); padding: .6rem .85rem; color: var(--page-ink); font-size: 1.05rem; line-height: 1.4; animation: chat-in 400ms var(--ease) backwards; }
+.chat-message p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.chat-message a { display: inline-block; margin: .45rem .9rem 0 0; border-bottom: 2px solid var(--page-red); color: var(--page-red); font-weight: 700; }
+.from-visitor { align-self: flex-end; border-radius: 10px 2px 10px 10px; background: var(--crimson); color: var(--paper); }
+@keyframes chat-in { from { opacity: 0; transform: translateY(12px); } }
+.chat-chips { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; padding: .3rem 1rem .7rem; }
+.chat-chips button { flex: none; border: 1px solid var(--line); border-radius: 4px; background: none; padding: .3rem .7rem; font-size: 1rem; cursor: pointer; transition: border-color 250ms ease, color 250ms ease; }
+.chat-chips button:hover { border-color: var(--gold); color: var(--gold); }
+.chat-chips button:focus-visible, .chat-message a:focus-visible { outline-offset: -2px; }
+.chat-form { display: flex; border-top: 1px solid var(--line); }
+.chat-form:focus-within { box-shadow: inset 0 0 0 2px var(--gold); }
+.chat-form input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: .8rem 1rem; color: var(--paper); }
+.chat-form input::placeholder { color: var(--muted); opacity: 1; }
+.chat-form button { border: 0; background: none; padding: 0 1.1rem; color: var(--gold); font-weight: 700; cursor: pointer; }
+
+@media (max-width: 680px) {
+  .guide { right: .5rem; }
+  .guide-figure { width: 78px; height: 95px; }
+  .guide-bubble { right: 70px; bottom: 56px; }
+  .chat-panel { right: 0; bottom: 100px; width: calc(100vw - 1rem); height: min(520px, calc(100svh - 180px)); }
+}

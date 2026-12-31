@@ -1,0 +1,28 @@
+@property --aura {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5c1019;
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #0d0b0e;
+  --panel: #161217;
+  --panel-2: #1f191f;
+  --paper: #f0e6d0;
+  --muted: #b9ae9d;
+  --gold: #d9ae55;
+  --ember: #f0475a;
+  --crimson: #a8182b;
+  --clover: #6fbf86;
+  --page: #e6d8b8;
+  --page-2: #d6c398;
+  --page-ink: #241a12;
+  --page-muted: #54432f;
+  --page-red: #8a1322;
+  --line: rgba(217, 174, 85, 0.22);
+  --display: "Grenze Gotisch Variable", "Palatino Linotype", Georgia, serif;
+  --body: "Alegreya Sans", Aptos, "Segoe UI", sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --ease: cubic-bezier(.2, .75, .2, 1);
+}

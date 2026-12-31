@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local settings and secrets
+.env
+.env.*
+.claude/settings.local.json
+
+# Original uploads. The site uses the copies in assets/ and public/.
+Asserts/
+
+# Contains a phone number. Remove this line once the PDF is safe to publish.
+public/assets/resume.pdf

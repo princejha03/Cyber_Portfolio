@@ -1,0 +1,57 @@
+.tale-intro { max-width: 40rem; margin: 1.2rem 0 0; color: var(--muted); font-size: 1.25rem; }
+.tale-intro .text-link { color: var(--paper); }
+.tale-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 5rem); }
+.tale-stage { position: sticky; top: 92px; height: calc(100svh - 130px); max-height: 760px; overflow: hidden; border: 2px solid #6d5523; border-radius: 6px; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
+.tale-scene { display: block; width: 100%; height: 100%; }
+.tale-steps { margin: 0; padding: 0; list-style: none; }
+.tale-step { min-height: 62svh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; opacity: .55; transition: opacity 600ms ease; }
+.tale-step.current, .tale-step:focus-within { opacity: 1; }
+.tale-step h3 { margin-bottom: .9rem; font-size: clamp(2.2rem, 3.6vw, 3.1rem); }
+.tale-line { margin-bottom: 1.2rem; font-size: 1.3rem; line-height: 1.5; }
+.tale-real { margin-bottom: 1.1rem; color: var(--muted); }
+.tale-real b { display: block; color: var(--gold); }
+
+/* Scene layers */
+.tale-sky { fill: #2a1a34; transition: fill 1.4s ease; }
+.tale-far { fill: #1a1119; }
+.tale-stars { transition: opacity 1.2s ease; }
+.tale-orb { transition: transform 1.8s var(--ease), opacity 1.2s ease; }
+.tale-layer { opacity: 0; transform: translateY(70px); transition: opacity 900ms ease, transform 1.2s var(--ease); }
+.tale-hero { animation: tale-breathe 3.4s ease-in-out infinite; }
+.tale-cloak { transform-origin: 0 -52px; animation: tale-cloak 3s ease-in-out infinite; }
+.tale-bolts path { stroke-dasharray: 40 400; animation: tale-bolt 1.5s linear infinite; }
+.tale-bolts path:nth-child(2) { animation-delay: -.5s; }
+.tale-bolts path:nth-child(3) { animation-delay: -.9s; }
+.tale-bolts path:nth-child(4) { animation-delay: -1.2s; }
+.tale-dome { animation: tale-dome 1.5s ease-in-out infinite; }
+.tale-crack { stroke-dasharray: 520; stroke-dashoffset: 520; transition: stroke-dashoffset 1.8s ease 500ms; }
+@keyframes tale-breathe { 50% { transform: translateY(-3px); } }
+@keyframes tale-cloak { 50% { transform: skewX(6deg); } }
+@keyframes tale-bolt { from { stroke-dashoffset: 40; } to { stroke-dashoffset: -260; } }
+@keyframes tale-dome { 50% { fill-opacity: .26; } }
+
+[data-scene="1"] .tale-village,
+[data-scene="2"] .tale-castle,
+[data-scene="3"] .tale-dungeon,
+[data-scene="4"] .tale-castle,
+[data-scene="4"] .tale-ward,
+[data-scene="5"] .tale-stone,
+[data-scene="6"] .tale-castle,
+[data-scene="6"] .tale-crown { opacity: 1; transform: none; }
+[data-scene="2"] .tale-sky { fill: #8a4a24; }
+[data-scene="2"] .tale-orb { transform: translate(70px, 120px); }
+[data-scene="3"] .tale-sky { fill: #1d4a30; }
+[data-scene="3"] .tale-orb, [data-scene="4"] .tale-orb { opacity: 0; transform: translateY(260px); }
+[data-scene="4"] .tale-sky { fill: #7a1524; }
+[data-scene="5"] .tale-sky { fill: #3d3550; }
+[data-scene="5"] .tale-orb { transform: translate(90px, -60px); }
+[data-scene="5"] .tale-crack { stroke-dashoffset: 0; }
+[data-scene="6"] .tale-sky { fill: #d08a3e; }
+[data-scene="6"] .tale-orb { transform: translate(40px, 190px) scale(1.05); }
+[data-scene="2"] .tale-stars, [data-scene="4"] .tale-stars, [data-scene="6"] .tale-stars { opacity: .15; }
+
+@media (max-width: 980px) {
+  .tale-grid { grid-template-columns: 1fr; gap: 0; }
+  .tale-stage { z-index: 2; top: 76px; height: 40svh; }
+  .tale-step { min-height: 56svh; padding: 1.5rem 0; }
+}

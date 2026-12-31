@@ -1,0 +1,68 @@
+{
+  "identity": {
+    "name": "Prince Jha",
+    "title": "Application Security Engineer",
+    "email": "princejha1378@gmail.com",
+    "goal": "[NEEDS INPUT: e.g., get AppSec/DevSecOps interviews]",
+    "linkedin": "[NEEDS INPUT]",
+    "github": "[NEEDS INPUT]",
+    "portfolio": "[NEEDS INPUT]"
+  },
+  "education": {
+    "degree": "B.Tech CSE (AI & Data Science)",
+    "institute": "IIMT College of Engineering (AKTU)",
+    "years": "2022-2026",
+    "sgpa": "8.5"
+  },
+  "skills": [
+    {"group":"Application Security","level":"Working / Strong","items":["OWASP Top 10","SAST","DAST","SCA","Vulnerability assessment & management","API security testing","Secure coding","Threat analysis"],"fill":82},
+    {"group":"Pentest & Tools","level":"Working","items":["Burp Suite","Nmap","Wireshark","Checkmarx One"],"fill":72},
+    {"group":"Pentest Tool","level":"Basic","items":["Metasploit"],"fill":38},
+    {"group":"Networking","level":"Working","items":["OSI","TCP/IP","Network traffic analysis"],"fill":68},
+    {"group":"Languages","level":"Working","items":["Python","C++","SQL"],"fill":74},
+    {"group":"Language","level":"Basic","items":["Bash"],"fill":38},
+    {"group":"Operating Systems","level":"Working","items":["Linux (Kali, Ubuntu)","Windows"],"fill":68},
+    {"group":"APIs & Frameworks","level":"Working","items":["FastAPI","Postman","Twilio API","LangChain","CrewAI"],"fill":70}
+  ],
+  "experience": [
+    {"role":"Application Security Engineer","org":"Checkmarx","period":"Apr 2026 — Present","points":["Assess web apps against OWASP Top 10 and document severity with remediation guidance.","Triage and validate SAST and SCA results, separating true vulnerabilities from false positives.","Work with developers on remediation and secure coding across the SDLC.","Apply Burp Suite, Nmap and Wireshark to verify exploitability and risk."]},
+    {"role":"Cybersecurity Intern (DFIR)","org":"IIMT, Greater Noida","period":"Mar 2025 — Sep 2025","points":["Analyzed live network traffic with Wireshark for incident response and forensics.","Built a Python chatbot delivering real-time CERT advisories."]}
+  ],
+  "projects": [
+    {"title":"Web Application Vulnerability Scanner","tag":"Security tool","tech":["Python","Nmap"],"problem":"Make repeated web application checks and reporting more consistent.","approach":"Port scanning, service enumeration, OWASP Top 10-based checks, and automated mitigation-focused reports.","decisions":"Keep validation and remediation context connected rather than presenting raw scanner output alone.","findings":"[NEEDS INPUT: What it detects, results, and authorized demo]","limitations":"[NEEDS INPUT: Limitations and honest comparison with ZAP/Nikto]","repo":"[NEEDS INPUT: repository URL]"},
+    {"title":"Reverse Bidding Agentic AI Platform","tag":"Agentic AI","tech":["Python","LangChain","CrewAI","FastAPI","Streamlit","Twilio"],"problem":"Support vendor sourcing and reverse-bidding workflows through coordinated agents.","approach":"Multi-agent procurement, quote evaluation, LLM negotiation and Reflexion-driven reasoning; FastAPI + Streamlit dashboard with WhatsApp integration.","decisions":"Separate orchestration, evaluation and communication concerns across an agent workflow.","findings":"[NEEDS INPUT: Repo, demo, or architecture diagram]","limitations":"[NEEDS INPUT: Optional threat model for prompt injection, tool abuse and data leakage]","repo":"[NEEDS INPUT: repository URL]"}
+  ],
+  "sideQuests": [
+    {"title":"Drowsiness Detection & Alert","tech":["Python","OpenCV","dlib","Twilio"],"detail":"Real-time detection with SMS alerts and live location."},
+    {"title":"CERT Advisory Chatbot","tech":["Python"],"detail":"Built during the DFIR internship to deliver real-time CERT advisories."}
+  ],
+  "achievements": [
+    {"kind":"Hackathons","title":"1st place · 4 wins","detail":"Amity University · GL Bajaj · NIET · Manav Rachna University","need":"[NEEDS INPUT: what was built at each]"},
+    {"kind":"Olympiads","title":"1st and 3rd place","detail":"Mathematics and Science Olympiads"},
+    {"kind":"Credentials","title":"3 certifications","detail":"Oracle OCI AI Foundations Associate · Postman API Fundamentals · HackerRank SQL"}
+  ],
+  "devops": {"tools":"[NEEDS INPUT: tools used]","projects":"[NEEDS INPUT: projects]","level":"[NEEDS INPUT: level]"},
+  "triage": [
+    {"label":"Scanner finding","body":"Start with a finding from a public vulnerable application such as OWASP Juice Shop. Treat scanner output as a lead, not proof."},
+    {"label":"Reproduce","body":"Use an authorized local lab to reproduce the behavior and record the request, response and input path."},
+    {"label":"Assess exploitability","body":"Determine whether the issue is reachable, what prerequisite conditions exist, and what impact follows in context."},
+    {"label":"Severity + remediation","body":"Document evidence, affected scope, severity and a precise remediation or configuration fix."},
+    {"label":"Verify","body":"Re-test after remediation and confirm the behavior is resolved without introducing a regression."}
+  ],
+  "tale": [
+    {"title": "Born without magic", "tale": "In a kingdom where everyone has magic, one squire has none. The only grimoire left for him is the one nobody chose, so he trains harder than anyone.", "real": "Prince studied computer science with AI and data science from 2022 to 2026, and took on a security internship along the way.", "label": "Read the origin", "href": "#origin"},
+    {"title": "The first squad", "tale": "The squire passes the entrance exam and joins a squad of misfits. The work is real from the first day.", "real": "A digital forensics and incident response internship in 2025, then Application Security Engineer at Checkmarx from April 2026.", "label": "See the experience", "href": "#experience"},
+    {"title": "Into the dungeon", "tale": "Old dungeons hold tools worth finding. The squire learns that spirits and shadows make better partners than enemies.", "real": "Two builds came out of the deep: a Python web vulnerability scanner, and a bidding platform where several AI agents work together.", "label": "Open the projects", "href": "#projects"},
+    {"title": "Siege of the capital", "tale": "The attack comes on a feast day, from every side at once. The city stands because its wards were drawn long before.", "real": "This site is built the same way, with a strict content security policy, no third-party scripts and automated checks in its pipeline.", "label": "Inspect the defenses", "href": "#defense"},
+    {"title": "The lie in the legend", "tale": "The oldest story in the kingdom turns out to be false. One knight finds out by checking for himself.", "real": "A scanner result is a lead, not proof. Prince reproduces it, weighs the real risk, and only then calls it a vulnerability.", "label": "See how triage works", "href": "#triage"},
+    {"title": "The promise", "tale": "The squire with no magic keeps a promise he made as a child. The crown goes to the one who never stopped training.", "real": "This chapter is still being written. If you have something worth protecting, Prince would like to hear about it.", "label": "Get in touch", "href": "#contact"}
+  ],
+  "trial": [
+    {"rule": "Cross-site scripting (DOM)", "severity": "High", "where": "search.js", "code": ["const params = new URLSearchParams(location.search);", "const query = params.get('q');", "", "title.textContent = `Results for ${query}`;"], "line": 4, "real": false, "why": "The query does come from the address bar, so the scanner is right to look. But textContent writes plain text and never parses HTML, so a script tag would just show up as words.", "tip": "It would be real if the line used innerHTML."},
+    {"rule": "SQL injection", "severity": "High", "where": "orders.py", "code": ["@app.get('/orders')", "def orders():", "    sort = request.args.get('sort', 'created_at')", "    query = f'SELECT * FROM orders ORDER BY {sort}'", "    return db.execute(query).fetchall()"], "line": 4, "real": true, "why": "Whatever the visitor puts in sort becomes part of the SQL. An attacker can swap the column for an expression and read data one yes-or-no answer at a time.", "tip": "A bound parameter can't stand in for a column name. The fix is a fixed list of allowed columns."},
+    {"rule": "Weak hash algorithm (MD5)", "severity": "Medium", "where": "pages.py", "code": ["def serve_page(path):", "    body = read_public_page(path)", "    etag = hashlib.md5(body).hexdigest()", "    return Response(body, headers={'ETag': etag})"], "line": 3, "real": false, "why": "MD5 is broken for passwords and signatures. Here it only labels a public page so browsers know whether their copy is out of date. Nothing secret or trusted depends on it.", "tip": "Context decides. The same line storing a password would be a serious finding."},
+    {"rule": "Path traversal", "severity": "High", "where": "reports.py", "code": ["@app.get('/report')", "def report():", "    name = request.args['file'].replace('../', '')", "    path = os.path.join('/srv/reports', name)", "    return send_file(path)"], "line": 3, "real": true, "why": "The filter looks safe but runs only once. Send ....// and removing the middle leaves ../ behind. A full path such as /etc/passwd also works, because os.path.join drops the base folder.", "tip": "Resolve the final path, then check it is still inside /srv/reports."},
+    {"rule": "SQL injection", "severity": "High", "where": "products.py", "code": ["COLUMNS = {'date': 'created_at', 'price': 'total'}", "", "def products():", "    choice = request.args.get('sort')", "    column = COLUMNS.get(choice, 'created_at')", "    query = 'SELECT * FROM products ORDER BY ' + column", "    return db.execute(query).fetchall()"], "line": 5, "real": false, "why": "It looks like the earlier injection, but the visitor's text never reaches the query. It only picks from a fixed list, and anything unknown falls back to created_at.", "tip": "Many scanners flag the string joining and miss the list above it. This is why findings get checked by hand."}
+  ],
+  "pipeline": {"runs": "", "live": false}
+}
