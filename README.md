@@ -48,6 +48,10 @@ docker run --rm -p 8080:8080 portfolio
 
 Then open <http://localhost:8080>.
 
+## Put it online
+
+Import this repository into Vercel and keep the detected settings. [`vercel.json`](vercel.json) covers the build and the security headers. Details are in [docs/SECURITY.md](docs/SECURITY.md#hosting).
+
 ## How it's built
 
 Vite, plain JavaScript modules and plain CSS, with no framework. All the copy lives in [`src/data/content.json`](src/data/content.json). Design notes are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

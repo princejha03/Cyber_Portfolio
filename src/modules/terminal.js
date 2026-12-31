@@ -24,7 +24,7 @@ export function initTerminal(content, onHiddenOrb) {
     experience: content.experience.map((item) => `${item.period} // ${item.role}, ${item.org}`).join('\n'),
     'nmap portfolio.local': '[SIMULATED] 80/tcp open http\n[SIMULATED] 443/tcp open https\nNo live scan was performed.',
     'curl -I /': '[SIMULATED FROM DEPLOY CONFIG]\nCSP: default-src self; script-src self\nHSTS: max-age=63072000; includeSubDomains\nX-Content-Type-Options: nosniff',
-    pipeline: 'lint → test → dependency audit → secret scan → code scan → container → image scan → header check → deploy',
+    pipeline: 'lint → test → dependency audit → secret scan → code scan → container → image scan → header check → live check',
     contact: [content.identity.email, content.identity.linkedin, content.identity.github].filter(given).join('\n'),
     clovers: '7 clovers hidden across the page. Hint: explore every major section.',
   };

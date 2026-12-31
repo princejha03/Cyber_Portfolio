@@ -5,6 +5,7 @@ import test from 'node:test';
 import { checkSite, expectedHeaders, parseNginx } from '../scripts/check-headers.mjs';
 
 const REQUIRED = ['content-security-policy', 'strict-transport-security', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'cross-origin-opener-policy', 'cross-origin-resource-policy'];
+const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
 const nginx = readFileSync(new URL('../deploy/nginx.conf', import.meta.url), 'utf8');
 
 async function withSite(headersFor, run) {
@@ -28,6 +29,12 @@ test('every required header is configured, without unsafe CSP sources', () => {
 
 test('nginx and the static host send the same headers', () => {
   assert.deepEqual(parseNginx(nginx), expectedHeaders());
+});
+
+test('Vercel sends the same headers on every path', () => {
+  assert.equal(vercel.headers.length, 1);
+  assert.equal(vercel.headers[0].source, '/(.*)');
+  assert.deepEqual(Object.fromEntries(vercel.headers[0].headers.map(({ key, value }) => [key.toLowerCase(), value])), expectedHeaders());
 });
 
 test('no nginx location overrides the inherited headers', () => {

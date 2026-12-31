@@ -64,5 +64,5 @@
     {"rule": "Path traversal", "severity": "High", "where": "reports.py", "code": ["@app.get('/report')", "def report():", "    name = request.args['file'].replace('../', '')", "    path = os.path.join('/srv/reports', name)", "    return send_file(path)"], "line": 3, "real": true, "why": "The filter looks safe but runs only once. Send ....// and removing the middle leaves ../ behind. A full path such as /etc/passwd also works, because os.path.join drops the base folder.", "tip": "Resolve the final path, then check it is still inside /srv/reports."},
     {"rule": "SQL injection", "severity": "High", "where": "products.py", "code": ["COLUMNS = {'date': 'created_at', 'price': 'total'}", "", "def products():", "    choice = request.args.get('sort')", "    column = COLUMNS.get(choice, 'created_at')", "    query = 'SELECT * FROM products ORDER BY ' + column", "    return db.execute(query).fetchall()"], "line": 5, "real": false, "why": "It looks like the earlier injection, but the visitor's text never reaches the query. It only picks from a fixed list, and anything unknown falls back to created_at.", "tip": "Many scanners flag the string joining and miss the list above it. This is why findings get checked by hand."}
   ],
-  "pipeline": {"runs": "", "live": false}
+  "pipeline": {"runs": "https://github.com/princejha03/Cyber_Portfolio/actions"}
 }

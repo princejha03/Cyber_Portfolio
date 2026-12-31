@@ -18,12 +18,12 @@ export function initPipeline(status) {
   container.classList.add('reveal');
 
   const show = (stage) => {
-    const isDeploy = stage.name === 'Deploy';
+    const isLive = stage.name === 'Live check';
     const text = element('div', 'pipeline-about');
     text.append(element('h3', '', stage.name), element('p', '', stage.about));
     let note = status.runs ? 'Runs on every push to GitHub.' : 'Set to run on every push once this code is on GitHub.';
-    if (isDeploy) note = status.live ? 'Live: this page was published by this step.' : 'Not live yet. This step is skipped until a host is connected.';
-    text.append(element('p', isDeploy && !status.live ? 'pipeline-note waiting' : 'pipeline-note', note));
+    if (isLive) note = status.live ? 'This site is live. The check runs after each push to the main branch.' : 'Not live yet. This check is skipped until the site has an address.';
+    text.append(element('p', isLive && !status.live ? 'pipeline-note waiting' : 'pipeline-note', note));
     if (status.runs) {
       const link = element('a', 'text-link', 'See the real runs');
       link.href = status.runs;
@@ -43,7 +43,7 @@ export function initPipeline(status) {
     button.type = 'button';
     button.style.setProperty('--delay', `${index * 180}ms`);
     button.setAttribute('aria-controls', 'pipeline-panel');
-    if (stage.name === 'Deploy' && !status.live) button.classList.add('waiting');
+    if (stage.name === 'Live check' && !status.live) button.classList.add('waiting');
     button.append(element('span', '', NUMERALS[index]), element('b', '', stage.name), element('small', '', stage.tool));
     button.addEventListener('click', () => {
       select(button);

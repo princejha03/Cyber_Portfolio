@@ -8,7 +8,7 @@ export const stages = [
   { name: 'Container', tool: 'Docker', step: 'Container build', about: 'Builds the site, then copies only the finished files into a web server image that doesn\'t run as root.' },
   { name: 'Image scan', tool: 'Trivy', step: 'Image scan', about: 'Fails on high or critical vulnerabilities in the finished image that have a fix available.' },
   { name: 'Header check', tool: 'Own script', step: 'Header check', about: 'Starts the container and confirms every security header on the page, scripts, styles, resume and other files.' },
-  { name: 'Deploy', tool: 'Cloudflare Pages', step: 'Deploy', about: 'Publishes only from the main branch, and only when every earlier trial has passed.' },
+  { name: 'Live check', tool: 'Vercel, own script', step: 'Live check', about: 'Vercel publishes the main branch. This check then visits the public site and confirms it sends every security header.' },
 ];
 
 /** Cut one step or job out of the workflow text, exactly as written. */

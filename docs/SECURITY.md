@@ -14,19 +14,20 @@ This is a static Vite portfolio. The contact path is `mailto:` plus a copy-email
 
 ## Pipeline
 
-`.github/workflows/ci.yml` runs lint, tests, a dependency audit, secret scanning, CodeQL, a container build, an image scan and a header check. Actions and base images are pinned to exact versions. Deploy is skipped until these are set in the GitHub repository:
+`.github/workflows/ci.yml` runs lint, tests, a dependency audit, secret scanning, CodeQL, a container build, an image scan and a header check. Actions and base images are pinned to exact versions.
 
-- Variables: `CLOUDFLARE_PAGES_PROJECT`, `CLOUDFLARE_ACCOUNT_ID`, `SITE_URL`
-- Secret: `CLOUDFLARE_API_TOKEN`, limited to Cloudflare Pages edits
+## Hosting
 
-GitHub Pages is not a supported deploy target because it cannot apply the response headers this site requires. Avoid adding a second Pages workflow that publishes around the Cloudflare pipeline.
+Import the repository into Vercel and keep the detected settings: `vercel.json` sets the build and the security headers. Vercel publishes every push to `main` by itself, without waiting for the pipeline. During its builds the site picks up its own address for the canonical link, link previews and sitemap. On another host, set `SITE_URL` when building.
 
-`public/_headers` is the source of truth for headers. `npm test` fails if `deploy/nginx.conf` differs from it. To check any running copy:
+Once the site is live, add a GitHub repository variable named `LIVE_URL` with its full address. The pipeline then checks the public site's headers after each push to `main`.
+
+GitHub Pages is not a supported host because it cannot send the response headers this site requires.
+
+`public/_headers` is the source of truth for headers. `npm test` fails if `vercel.json` or `deploy/nginx.conf` differs from it. To check any running copy:
 
 ```sh
 node scripts/check-headers.mjs https://YOUR-DOMAIN
 ```
-
-After the first successful run, set `pipeline.runs` in `content.json` to the public Actions URL. Set `pipeline.live` to `true` once the site is deployed.
 
 Do not report an external security grade unless a scan has been run and the result is confirmed.

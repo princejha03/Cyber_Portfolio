@@ -4,6 +4,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY index.html vite.config.js ./
+COPY scripts ./scripts
 COPY src ./src
 COPY assets ./assets
 COPY public ./public

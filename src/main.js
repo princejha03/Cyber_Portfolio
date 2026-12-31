@@ -64,7 +64,7 @@ if (intro && seenIntro) {
 initTale(content.tale);
 initNav();
 initScouter();
-initPipeline(content.pipeline);
+initPipeline({ ...content.pipeline, live: import.meta.env.SITE_LIVE });
 initAudio();
 
 const orbs = initOrbs(() => {
