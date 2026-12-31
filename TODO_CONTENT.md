@@ -5,7 +5,7 @@
 | Primary career goal | Required for the positioning statement |
 | LinkedIn URL | Real profile link |
 | GitHub URL | Real profile/repository link |
-| Public portfolio URL | Canonical/OG metadata |
+| Public portfolio URL | Add a canonical link to `index.html`, a `Canonical:` line to `security.txt`, and the address in `public/sitemap.xml` |
 | Resume PDF URL | Brief currently includes a local PDF; publish URL is optional |
 | DevOps focus statement | 1–2 factual sentences |
 | DevOps tools/projects/level | Only use information supplied by owner |

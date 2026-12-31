@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createAnswers } from '../src/modules/chatAnswers.js';
+import { given } from '../src/modules/given.js';
 import { snippet, stages } from '../src/modules/pipelineConfig.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -39,6 +40,23 @@ test('chat keeps the phone number private and never shows placeholders', () => {
   ['who is Prince', 'projects', 'scanner', 'bidding', 'contact', 'achievements', 'what is the weather'].forEach((question) => {
     assert.doesNotMatch(answer(question).text, /NEEDS INPUT/);
   });
+});
+
+test('unfinished notes never reach the page', () => {
+  assert.equal(given('[NEEDS INPUT: repository URL]'), '');
+  assert.equal(given(undefined), '');
+  assert.equal(given('https://example.com'), 'https://example.com');
+  assert.doesNotMatch(html + read('public/.well-known/security.txt'), /NEEDS INPUT/);
+  // Everything that prints an optional field must go through given().
+  const main = read('src/main.js');
+  ['project.findings', 'project.limitations', 'project.repo', 'item.need'].forEach((field) => assert.ok(main.includes(`given(${field})`), field));
+  assert.doesNotMatch(read('src/modules/terminal.js'), /NEEDS INPUT/);
+});
+
+test('images used by the pipeline and container are pinned by digest', () => {
+  const bases = [...read('deploy/Dockerfile').matchAll(/^FROM (\S+)/gm)].map(([, name]) => name);
+  const scanners = workflow.match(/ghcr\.io\/\S+/g);
+  [...bases, ...scanners].forEach((name) => assert.match(name, /@sha256:[0-9a-f]{64}$/));
 });
 
 test('no phone number appears in the page or its content', () => {

@@ -6,7 +6,7 @@
 - Vanilla JavaScript ES modules
 - Plain CSS custom properties
 - Static JSON copy
-- nginx-unprivileged container
+- nginx container, running as a non-root user
 
 ## Motion and privacy
 

@@ -11,9 +11,16 @@ COPY public ./public
 COPY .github/workflows/ci.yml ./.github/workflows/ci.yml
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.30.6-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+FROM nginx:1.30.9-alpine-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682
+# Pick up security fixes released after the base image was built, then let
+# nginx run without root: a writable pid file and cache folder, no user switch.
+RUN apk upgrade --no-cache \
+  && sed -i -e '/^user /d' -e 's,^pid .*,pid /tmp/nginx.pid;,' /etc/nginx/nginx.conf \
+  && chown -R 101:101 /var/cache/nginx
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 USER 101
+# Stop the build here if the config is wrong.
+RUN nginx -t
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -q --spider http://127.0.0.1:8080/ || exit 1

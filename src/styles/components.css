@@ -396,7 +396,8 @@
 .contact-grid { position: relative; width: 100%; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 3rem; }
 .contact-grid h2 { font-size: clamp(3.4rem, 9vw, 8rem); }
 .contact-actions { display: grid; justify-items: start; gap: 1rem; }
-.contact-actions p { max-width: 20rem; margin: 0; color: var(--muted); font-size: 1rem; }
+.contact-actions p { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0; }
+.contact-actions p:not(:has(a)) { display: none; }
 .wish-lock { position: absolute; inset: 0; display: grid; place-items: center; color: var(--crimson); opacity: .16; transition: opacity 1.4s ease, color 1.4s ease; }
 .wish-lock svg { width: min(90vw, 760px); aspect-ratio: 1; animation: turn 120s linear infinite; }
 .wish-lock.unlocked { color: var(--ember); opacity: .4; }

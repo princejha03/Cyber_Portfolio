@@ -1,3 +1,5 @@
+import { given } from './given.js';
+
 export function initTerminal(content, onHiddenOrb) {
   const form = document.querySelector('#terminal-form');
   const input = document.querySelector('#terminal-input');
@@ -23,7 +25,7 @@ export function initTerminal(content, onHiddenOrb) {
     'nmap portfolio.local': '[SIMULATED] 80/tcp open http\n[SIMULATED] 443/tcp open https\nNo live scan was performed.',
     'curl -I /': '[SIMULATED FROM DEPLOY CONFIG]\nCSP: default-src self; script-src self\nHSTS: max-age=63072000; includeSubDomains\nX-Content-Type-Options: nosniff',
     pipeline: 'lint → test → dependency audit → secret scan → code scan → container → image scan → header check → deploy',
-    contact: `${content.identity.email}\n[NEEDS INPUT] LinkedIn and GitHub URLs`,
+    contact: [content.identity.email, content.identity.linkedin, content.identity.github].filter(given).join('\n'),
     clovers: '7 clovers hidden across the page. Hint: explore every major section.',
   };
 

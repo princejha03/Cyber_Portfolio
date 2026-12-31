@@ -11,6 +11,7 @@ import './styles/trial.css';
 import './styles/pipeline.css';
 import content from './data/content.json';
 import { initReveal, initNav } from './modules/motion.js';
+import { given } from './modules/given.js';
 import { initScouter } from './modules/scouter.js';
 import { initOrbs } from './modules/orbs.js';
 import { initKiMeter } from './modules/kiMeter.js';
@@ -131,10 +132,10 @@ document.querySelector('#project-grid').innerHTML = content.projects.map((projec
     <h3>${project.title}</h3>
     <dl><dt>Problem</dt><dd>${project.problem}</dd></dl>
     <dl><dt>Approach</dt><dd>${project.approach}</dd></dl>
-    <dl><dt>Evidence</dt><dd>${project.findings}</dd></dl>
-    <dl><dt>Limits</dt><dd>${project.limitations}</dd></dl>
+    ${given(project.findings) && `<dl><dt>Evidence</dt><dd>${project.findings}</dd></dl>`}
+    ${given(project.limitations) && `<dl><dt>Limits</dt><dd>${project.limitations}</dd></dl>`}
     <div class="project-tech">${project.tech.map((tech) => `<span>${tech}</span>`).join('')}</div>
-    ${project.repo.includes('NEEDS INPUT') ? '' : `<a href="${project.repo}" rel="noopener noreferrer" target="_blank">View repository ↗</a>`}
+    ${given(project.repo) && `<a href="${project.repo}" rel="noopener noreferrer" target="_blank">View repository ↗</a>`}
   </article>
 `).join('');
 
@@ -162,8 +163,13 @@ document.querySelector('#achievement-grid').innerHTML = content.achievements.map
     <span class="kind">${item.kind}</span>
     <h3>${item.title}</h3>
     <p>${item.detail}</p>
-    ${item.need ? `<p>${item.need}</p>` : ''}
+    ${given(item.need) && `<p>${item.need}</p>`}
   </article>
+`).join('');
+
+const profiles = [['LinkedIn', content.identity.linkedin], ['GitHub', content.identity.github]].filter(([, url]) => given(url));
+document.querySelector('#profile-links').innerHTML = profiles.map(([name, url]) => `
+  <a class="text-link" href="${url}" rel="noopener noreferrer" target="_blank">${name} ↗</a>
 `).join('');
 
 // Must run after all .reveal cards above are rendered.
