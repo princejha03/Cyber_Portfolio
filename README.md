@@ -14,6 +14,10 @@ My personal portfolio, told as an original magic-knight tale. Under the theme it
 - **Page the squire.** A small chat guide with scripted answers. It isn't an AI, and questions never leave the browser.
 - **Seven hidden clovers**, for anyone who likes to explore.
 
+## Contributing
+
+Bug reports and code contributions are welcome.
+
 ## Security
 
 | Area | What's in place |
@@ -27,6 +31,10 @@ My personal portfolio, told as an original magic-knight tale. Under the theme it
 | Supply chain | Actions pinned to full commits, and container images pinned by digest |
 
 More detail is in [docs/SECURITY.md](docs/SECURITY.md). To report a problem, use the contact in [security.txt](public/.well-known/security.txt).
+
+## License
+
+The source code is available under the [MIT License](LICENSE). My name, photo, resume, story, written copy and artwork are not: they're all rights reserved, as set out in [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
 
 ## Run it
 
