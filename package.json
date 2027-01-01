@@ -11,7 +11,7 @@
     "check": "npm run lint && npm test && npm run build"
   },
   "devDependencies": {
-    "eslint": "^9.17.0",
+    "eslint": "^10.17.0",
     "html-validate": "^11.30.0",
     "stylelint": "^16.12.0",
     "vite": "^6.0.7"
