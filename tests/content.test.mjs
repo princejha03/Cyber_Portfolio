@@ -64,6 +64,13 @@ test('projects come before the game, on the page and in the menu', () => {
   assert.ok(html.indexOf('<a href="#projects">Projects') < html.indexOf('<a href="#trial">Game'));
 });
 
+test('the knights only carry skills that are listed', () => {
+  const carried = [...html.matchAll(/<b>The \w+<\/b><span>([^<]+)<\/span>/g)].flatMap(([, text]) => text.replace(' triage', '').split(' and '));
+  const listed = content.skills.flatMap((group) => group.items);
+  assert.equal(carried.length, 5);
+  carried.forEach((name) => assert.ok(listed.includes(name), name));
+});
+
 test('no phone number appears in the page or its content', () => {
   assert.doesNotMatch(html + read('src/data/content.json'), /\+?\d{2}[\s-]?\d{10}|\b\d{10}\b/);
 });

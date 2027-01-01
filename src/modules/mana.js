@@ -1,5 +1,5 @@
 const LEAF = 'M0 0C-7-14-31-21-31-39C-31-53-10-57 0-43C10-57 31-53 31-39C31-21 7-14 0 0Z';
-const COLORS = ['#f0475a', '#d9ae55', '#a8182b'];
+const COLORS = ['#6fd08c', '#f08a3c', '#9b5de0', '#f0475a', '#d9ae55'];
 
 /** Rising embers and drifting clovers. Runs only while the hero is on screen. */
 export function initMana(canvas) {

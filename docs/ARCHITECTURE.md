@@ -20,6 +20,10 @@ Computed WCAG ratios: primary text (`#f0e6d0`) on the background (`#0d0b0e`) is 
 
 The prologue is an original six-arc tale stored in `content.json` under `tale`. Each arc has a story line (`tale`) and a factual line (`real`); keep `real` to verified facts. One SVG scene changes by `data-scene` as the arcs scroll past.
 
+## Hero scene
+
+The winged shadow, the squire and the four skill knights are original inline SVG in `index.html`, styled in `scene.css`. Scanning the portrait makes the shadow's eyes flare, and filling the mana meter keeps them lit. With reduced motion the scene stands still; Calm mode also dims the shadow and hides the mist.
+
 ## Fonts
 
 Grenze Gotisch and Alegreya Sans (both OFL-1.1) are bundled from `@fontsource` packages and served from this site.

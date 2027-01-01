@@ -9,6 +9,7 @@ import './styles/tale.css';
 import './styles/chat.css';
 import './styles/trial.css';
 import './styles/pipeline.css';
+import './styles/scene.css';
 import content from './data/content.json';
 import { initReveal, initNav } from './modules/motion.js';
 import { given } from './modules/given.js';
@@ -191,10 +192,20 @@ initTrial(content.trial, {
 });
 initTerminal(content, () => orbs.collect(7));
 initKiMeter(() => {
+  // The shadow's eyes stay lit for the rest of the visit.
+  document.querySelector('#hero').classList.add('awake');
   burst();
   guide?.awaken();
   document.querySelector('#skills-grid').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   orbs.collect(6);
+});
+
+const hero = document.querySelector('#hero');
+let flareTimer;
+document.querySelector('#portrait-shell').addEventListener('click', () => {
+  clearTimeout(flareTimer);
+  hero.classList.add('flare');
+  flareTimer = setTimeout(() => hero.classList.remove('flare'), 3200);
 });
 
 initMana(document.querySelector('#energy-canvas'));

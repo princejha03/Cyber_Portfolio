@@ -4,7 +4,7 @@
 
 My personal portfolio, told as an original magic-knight tale. Under the theme it's a static site with a strict security policy and a pipeline you can inspect.
 
-![The top of the portfolio, with Prince Jha's name, role and photo inside a gold magic circle](docs/preview.png)
+![The top of the portfolio, with Prince Jha's name, role and photo inside a gold magic circle, with a winged shadow behind them](docs/preview.png)
 
 ## What's inside
 
