@@ -27,8 +27,8 @@ export function initTilt(selector) {
     card.addEventListener('pointermove', (event) => {
       if (document.body.classList.contains('calm')) return;
       const box = card.getBoundingClientRect();
-      card.style.setProperty('--tilt-y', `${((event.clientX - box.left) / box.width - 0.5) * 9}deg`);
-      card.style.setProperty('--tilt-x', `${(0.5 - (event.clientY - box.top) / box.height) * 7}deg`);
+      card.style.setProperty('--tilt-y', `${((event.clientX - box.left) / box.width - 0.5) * 4}deg`);
+      card.style.setProperty('--tilt-x', `${(0.5 - (event.clientY - box.top) / box.height) * 3}deg`);
     });
     card.addEventListener('pointerleave', () => {
       card.style.removeProperty('--tilt-x');

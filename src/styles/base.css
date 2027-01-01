@@ -28,7 +28,7 @@ body[data-chapter="contact"] { --aura: #6d1220; }
   background:
     radial-gradient(60rem 40rem at 85% 0%, var(--aura), transparent 70%),
     radial-gradient(50rem 34rem at 0% 100%, var(--aura), transparent 70%);
-  opacity: .62;
+  opacity: .4;
 }
 .scroll-thread { display: none; }
 .sprite { position: absolute; }
@@ -38,9 +38,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 h1, h2, h3, h4, p { margin-top: 0; }
-h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1; text-wrap: balance; }
-h1 em, h2 em { color: var(--ember); font-style: normal; }
-h2 { max-width: 15em; margin-bottom: 0; font-size: clamp(2.7rem, 6vw, 5.2rem); }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.05; text-wrap: balance; }
+h1 em, h2 em { color: var(--gilt); font-style: normal; }
+h2 { max-width: 18em; margin-bottom: 0; font-size: clamp(2.5rem, 4.6vw, 4rem); }
 .skip-link {
   position: fixed;
   z-index: 1000;
@@ -52,21 +52,23 @@ h2 { max-width: 15em; margin-bottom: 0; font-size: clamp(2.7rem, 6vw, 5.2rem); }
   font-weight: 800;
 }
 .skip-link:focus { top: 1rem; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--gilt); outline-offset: 4px; }
 .section {
   position: relative;
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4.5rem);
+  padding: clamp(3.5rem, 6.5vw, 6rem) clamp(1.25rem, 5vw, 4.5rem);
   scroll-margin-top: 2rem;
 }
-.section-heading { margin-bottom: clamp(2.2rem, 5vw, 4rem); }
-.section-index { margin: 0 0 .7rem; color: var(--gold); font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+.section-heading { margin-bottom: clamp(2rem, 3.6vw, 3.2rem); }
+/* A running head, like the top of a book page: chapter name, then a fading rule. */
+.section-index { display: flex; align-items: center; gap: 1.2rem; margin: 0 0 1.6rem; color: var(--gold); font-size: 1.1rem; font-weight: 500; line-height: 1.2; }
+.section-index::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
 
 /* An animation rather than a transition, so hover transitions keep their own timing. */
 .reveal { opacity: 0; }
 .reveal.visible { opacity: 1; animation: rise 800ms var(--ease) var(--delay, 0ms) backwards; }
-@keyframes rise { from { opacity: 0; transform: translateY(34px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 500ms; }
 
@@ -76,15 +78,15 @@ h2 { max-width: 15em; margin-bottom: 0; font-size: clamp(2.7rem, 6vw, 5.2rem); }
     position: fixed;
     z-index: 110;
     inset: 0 0 auto;
-    height: 3px;
+    height: 2px;
     transform-origin: left;
-    background: linear-gradient(90deg, var(--crimson), var(--ember), var(--gold));
+    background: var(--gold);
     animation: thread linear both;
     animation-timeline: scroll(root);
   }
 }
 @keyframes thread { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-body.calm { --aura: #1b171c; --ember: #e98a92; --gold: #d8c08e; }
+body.calm { --aura: #1b171c; --ember: #e98a92; --gold: #cdb98e; }
 body.calm *, body.calm *::before, body.calm *::after { animation: none !important; }
 body.calm #energy-canvas, body.calm .scroll-thread { display: none; }

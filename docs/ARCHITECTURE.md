@@ -14,11 +14,13 @@ The page pauses canvas animation when the tab is hidden and honors `prefers-redu
 
 ## Contrast
 
-Computed WCAG ratios: primary text (`#f0e6d0`) on the background (`#0d0b0e`) is 15.8:1, muted text (`#b9ae9d`) 9.0:1, gold labels (`#d9ae55`) 9.5:1 and ember headings (`#f0475a`) 5.4:1. On parchment, body ink is 9.8:1 and red labels are 5.5:1 against the darkest page tone.
+Computed WCAG ratios: primary text (`#f1eadb`) on the background (`#0e0c0f`) is 16.3:1, muted text (`#b5ab9c`) 8.6:1, gold labels (`#c9a45c`) 8.3:1, gilt heading accents (`#e5cb93`) 12.3:1 and button text on crimson (`#8f1d2d`) 7.4:1. On parchment (`#e6d8b8`), body ink is 12.1:1 and red labels are 6.8:1.
+
+Gold is the one accent. Crimson is kept for main buttons and small marks, and green for the collectible clovers.
 
 ## Story
 
-The prologue is an original six-arc tale stored in `content.json` under `tale`. Each arc has a story line (`tale`) and a factual line (`real`); keep `real` to verified facts. One SVG scene changes by `data-scene` as the arcs scroll past.
+The prologue is an original six-arc tale stored in `content.json` under `tale`. Each arc has a story line (`tale`) and a factual line (`real`); keep `real` to verified facts. One SVG scene changes by `data-scene` when an arc in the list is opened.
 
 ## Hero scene
 

@@ -1,26 +1,27 @@
 @property --aura {
   syntax: "<color>";
   inherits: true;
-  initial-value: #5c1019;
+  initial-value: #3a1219;
 }
 
 :root {
   color-scheme: dark;
-  --ink: #0d0b0e;
-  --panel: #161217;
-  --panel-2: #1f191f;
-  --paper: #f0e6d0;
-  --muted: #b9ae9d;
-  --gold: #d9ae55;
-  --ember: #f0475a;
-  --crimson: #a8182b;
-  --clover: #6fbf86;
+  --ink: #0e0c0f;
+  --panel: #151216;
+  --panel-2: #1e1a1f;
+  --paper: #f1eadb;
+  --muted: #b5ab9c;
+  --gold: #c9a45c;
+  --gilt: #e5cb93;
+  --ember: #dd5a66;
+  --crimson: #8f1d2d;
+  --clover: #7fb18d;
   --page: #e6d8b8;
   --page-2: #d6c398;
   --page-ink: #241a12;
   --page-muted: #54432f;
   --page-red: #8a1322;
-  --line: rgba(217, 174, 85, 0.22);
+  --line: rgba(201, 164, 92, 0.2);
   --display: "Grenze Gotisch Variable", "Palatino Linotype", Georgia, serif;
   --body: "Alegreya Sans", Aptos, "Segoe UI", sans-serif;
   --mono: "Cascadia Mono", Consolas, "Courier New", monospace;

@@ -1,10 +1,10 @@
 .pipeline-stage.waiting span { border-style: dashed; border-color: var(--muted); color: var(--muted); }
-.pipeline-stage.waiting.active span { background: var(--panel-2); color: var(--paper); box-shadow: none; }
-.pipeline-panel { display: grid; grid-template-columns: .8fr 1.2fr; gap: 1.5rem 3rem; min-height: 21rem; align-items: start; margin-top: 1.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: clamp(1.2rem, 3vw, 2rem); }
+.pipeline-stage.waiting.active span { border-style: solid; border-color: var(--gold); color: var(--ink); }
+.pipeline-panel { display: grid; grid-template-columns: .8fr 1.2fr; gap: 1.5rem 3rem; min-height: 18rem; align-items: start; margin-top: 1.8rem; border: 1px solid var(--line); border-radius: 3px; background: var(--panel); padding: clamp(1.2rem, 3vw, 2rem); }
 .pipeline-panel > * { min-width: 0; animation: inscribe 500ms var(--ease) backwards; }
-.pipeline-about h3 { margin-bottom: .6rem; font-size: 2.1rem; }
+.pipeline-about h3 { margin-bottom: .6rem; font-size: 1.8rem; }
 .pipeline-about p { margin-bottom: .8rem; }
-.pipeline-note { color: var(--clover); font-weight: 700; }
+.pipeline-note { color: var(--clover); font-weight: 500; }
 .pipeline-note.waiting { color: var(--gold); }
 .pipeline-code { max-height: 24rem; margin: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #8f7748 transparent; border: 1px solid var(--line); border-radius: 4px; background: #080709; padding: 1rem 1.1rem; font: 400 .86rem/1.65 var(--mono); }
 .pipeline-code code { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }

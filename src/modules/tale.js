@@ -1,4 +1,4 @@
-/** Render the arcs and move the shared scene along as each one scrolls past. */
+/** Render the arcs as a list with one open at a time; opening one changes the shared scene. */
 export function initTale(arcs) {
   const stage = document.querySelector('#tale-stage');
   const list = document.querySelector('#tale-steps');
@@ -18,22 +18,28 @@ export function initTale(arcs) {
     real.prepend(element('b', '', 'In real life'));
     const link = element('a', 'text-link', arc.label);
     link.href = arc.href;
-    step.append(element('h3', '', arc.title), element('p', 'tale-line', arc.tale), real, link);
+    const heading = element('h3', '', '');
+    const button = element('button', '', arc.title);
+    button.type = 'button';
+    button.setAttribute('aria-controls', `tale-arc-${index + 1}`);
+    button.addEventListener('click', () => show(step));
+    heading.append(button);
+    const body = element('div', 'tale-body', '');
+    body.id = `tale-arc-${index + 1}`;
+    const inner = element('div', '', '');
+    inner.append(element('p', 'tale-line', arc.tale), real, link);
+    body.append(inner);
+    step.append(heading, body);
     list.append(step);
     return step;
   });
 
   const show = (step) => {
     stage.dataset.scene = step.dataset.scene;
-    steps.forEach((other) => other.classList.toggle('current', other === step));
+    steps.forEach((other) => {
+      other.classList.toggle('current', other === step);
+      other.querySelector('button').setAttribute('aria-expanded', String(other === step));
+    });
   };
   show(steps[0]);
-
-  if (!('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) show(entry.target);
-    });
-  }, { rootMargin: '-58% 0px -41%' });
-  steps.forEach((step) => observer.observe(step));
 }

@@ -96,7 +96,7 @@ document.querySelector('#skills-grid').innerHTML = content.skills.map((skill) =>
     <h3>${skill.group}</h3>
     <p class="level">${skill.level}</p>
     <div class="skill-items">${skill.items.map((item) => `<span>${item}</span>`).join('')}</div>
-    <div class="meter" aria-label="${skill.level} proficiency"><span data-fill="${skill.fill}"></span></div>
+    <div class="meter" role="img" aria-label="${skill.level} proficiency"><span data-fill="${skill.fill}"></span></div>
   </article>
 `).join('');
 // Set through the CSSOM: the CSP blocks inline style attributes.

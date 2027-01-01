@@ -1,5 +1,5 @@
 const LEAF = 'M0 0C-7-14-31-21-31-39C-31-53-10-57 0-43C10-57 31-53 31-39C31-21 7-14 0 0Z';
-const COLORS = ['#6fd08c', '#f08a3c', '#9b5de0', '#f0475a', '#d9ae55'];
+const COLORS = ['#c9a45c', '#e5cb93', '#8a6a3a', '#a2505a'];
 
 /** Rising embers and drifting clovers. Runs only while the hero is on screen. */
 export function initMana(canvas) {
@@ -16,7 +16,7 @@ export function initMana(canvas) {
     x: Math.random() * width,
     y: anywhere ? Math.random() * height : height + 20,
     speed: 14 + Math.random() * 34,
-    size: 1 + Math.random() * 2.2,
+    size: 0.7 + Math.random() * 1.5,
     phase: Math.random() * Math.PI * 2,
     clover: Math.random() < 0.16,
     color: COLORS[Math.floor(Math.random() * COLORS.length)],
@@ -30,7 +30,7 @@ export function initMana(canvas) {
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    motes = Array.from({ length: width < 700 ? 28 : 60 }, () => spawn(true));
+    motes = Array.from({ length: width < 700 ? 18 : 36 }, () => spawn(true));
   };
 
   const draw = (time) => {
@@ -41,7 +41,7 @@ export function initMana(canvas) {
       mote.y -= mote.speed * step;
       const x = mote.x + Math.sin(time / 1400 + mote.phase) * 18;
       if (mote.y < -30) motes[index] = spawn(false);
-      context.globalAlpha = Math.max(0, Math.min(1, mote.y / height)) * 0.75;
+      context.globalAlpha = Math.max(0, Math.min(1, mote.y / height)) * 0.6;
       context.fillStyle = mote.color;
       if (mote.clover) {
         context.save();
