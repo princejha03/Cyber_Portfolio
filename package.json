@@ -14,7 +14,7 @@
     "eslint": "^9.17.0",
     "html-validate": "^11.30.0",
     "stylelint": "^16.12.0",
-    "vite": "^6.0.7"
+    "vite": "^8.4.6"
   },
   "dependencies": {
     "@fontsource-variable/grenze-gotisch": "^6.0.2",
